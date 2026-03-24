@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Debug / logs
+*.pdb
+*.log
+
+# Temporary files
+*.tmp
+*.bak
