@@ -1,0 +1,113 @@
+﻿<Window x:Class="VRMArchive.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VRMArchive.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        Background="#F3F4F6">
+    <Window.Resources>
+
+        <!-- 色定義 -->
+        <SolidColorBrush x:Key="BgMain" Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BorderSoft" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="TextMain" Color="#111827"/>
+        <SolidColorBrush x:Key="TextSub" Color="#6B7280"/>
+        <SolidColorBrush x:Key="Accent" Color="#2563EB"/>
+        <SolidColorBrush x:Key="Latest" Color="#16A34A"/>
+
+        <!-- カードスタイル -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== 左：キャラ ===== -->
+        <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="キャラクター"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextMain}"
+                           Margin="0,0,0,10"/>
+
+                <!-- サンプル -->
+                <ListBox SelectedIndex="0" ItemsSource="{Binding Characters}" SelectedItem="{Binding SelectedCharacter}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== 中央：VRM ===== -->
+        <Grid Grid.Column="1" Margin="10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ヘッダー -->
+            <DockPanel Margin="0,0,0,10">
+                <TextBlock Text="キャラ"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextMain}"
+                           DockPanel.Dock="Left"/>
+            </DockPanel>
+
+            <!-- VRMカード一覧 -->
+            <ListBox ItemsSource="{Binding SelectedVrmFiles}" Grid.Row="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding FileName}"/>
+                            <TextBlock Text="{Binding Description}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- ===== 右：詳細 ===== -->
+        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+            <StackPanel>
+
+                <TextBlock Text="詳細"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="ファイル名"/>
+                <TextBox Text="kyara.vrm"/>
+
+                <TextBlock Text="メモ" Margin="0,10,0,0"/>
+                <TextBox Text="表情改善済み"
+                         Height="100"
+                         AcceptsReturn="True"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                    <Button Content="最新に設定" Margin="0,0,5,0"/>
+                    <Button Content="リネーム"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
